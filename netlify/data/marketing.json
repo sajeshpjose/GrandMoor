@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-12-04",
   "_about": "Weekly marketing numbers for the admin dashboard (/admin/dashboard). Served only through netlify/functions/marketing-data.js; the /netlify/* path is blocked from public download. Append one object to 'weeks' per week (oldest first). Use null for anything not available so the dashboard shows it as missing rather than zero.",
   "weeks": [
     {
@@ -894,6 +894,159 @@
         "One real lead this week: 2499095 Ontario Inc requested a rate calculator quote for 10 pallets (about CA$280/month estimated storage). Worth a follow-up call.",
         "Two test/internal submissions were excluded: a team test on Nov 24 and an 'ignore' test from a team test address (baludraj@gmail.com) on Nov 26.",
         "Checked Netlify's spam folder for the week across all three forms: only an SEO-pitch spam message turned up (Nov 21), no genuine leads were found misclassified as spam."
+      ]
+    },
+    {
+      "start": "2026-11-27",
+      "end": "2026-12-03",
+      "ga": {
+        "users": null,
+        "newUsers": null,
+        "sessions": 125,
+        "engagedSessions": 54,
+        "engagementRate": 0.432,
+        "avgEngagementSec": 22,
+        "formStarts": null,
+        "leadEvents": 5,
+        "phoneClicks": null,
+        "channels": {
+          "Paid Search": 44,
+          "Direct": 40,
+          "Organic Search": 25,
+          "Organic Social": 8,
+          "Referral": 4,
+          "AI Assistant": 3,
+          "Cross-network": 1,
+          "Unassigned": 1
+        },
+        "topPages": [
+          {
+            "path": "/",
+            "views": 72,
+            "users": 53,
+            "avgEngagementSec": 12
+          },
+          {
+            "path": "/3pl-warehousing/",
+            "views": 44,
+            "users": 36,
+            "avgEngagementSec": 22
+          },
+          {
+            "path": "/contact/",
+            "views": 25,
+            "users": 13,
+            "avgEngagementSec": 48
+          },
+          {
+            "path": "/about/",
+            "views": 8,
+            "users": 5,
+            "avgEngagementSec": 20
+          },
+          {
+            "path": "/contract-warehousing/",
+            "views": 8,
+            "users": 5,
+            "avgEngagementSec": 31
+          }
+        ]
+      },
+      "googleAds": {
+        "spend": 283.59,
+        "impressions": 680,
+        "clicks": 36,
+        "conversions": 3,
+        "lostImpressionShareBudget": 0.4055,
+        "campaigns": [
+          {
+            "name": "October 26",
+            "status": "Search, Eligible",
+            "budgetPerDay": 33.89,
+            "spend": 283.59,
+            "impressions": 680,
+            "clicks": 36,
+            "conversions": 3
+          },
+          {
+            "name": "August Campaign",
+            "status": "Paused",
+            "budgetPerDay": 7.32,
+            "spend": 0,
+            "impressions": 0,
+            "clicks": 0,
+            "conversions": 0
+          }
+        ]
+      },
+      "meta": {
+        "spend": 0,
+        "impressions": 0,
+        "reach": 0,
+        "linkClicks": 0,
+        "leads": 0,
+        "campaigns": [],
+        "note": "No delivery again this week. The First Month Free campaign remains Off, with no spend since Nov 8."
+      },
+      "googleBusinessProfile": null,
+      "forms": {
+        "total": 6,
+        "internal": 0,
+        "testsExcluded": 1,
+        "byType": {
+          "Rate calculator": 1,
+          "First month free": 0,
+          "Qualify": 0,
+          "Contact": 5
+        },
+        "leads": [
+          {
+            "date": "2026-11-27",
+            "type": "Contact",
+            "company": "Northern Etone Ltd.",
+            "pallets": "Dried goji berry importer seeking GTA pallet storage; starting 10-20 pallets, ships 3-5 pallets/month"
+          },
+          {
+            "date": "2026-11-28",
+            "type": "Contact",
+            "company": "The Next Level Agency",
+            "pallets": "SEO marketing pitch, not a storage inquiry",
+            "flag": "Likely spam"
+          },
+          {
+            "date": "2026-11-29",
+            "type": "Contact",
+            "company": "GTA Global Sourcing Inc",
+            "pallets": "Importing machinery parts from India, needs 3PL warehousing"
+          },
+          {
+            "date": "2026-11-29",
+            "type": "Contact",
+            "company": "WehmiseyTrading",
+            "pallets": "FBA prep pricing/turnaround/MOQ request for Amazon inventory"
+          },
+          {
+            "date": "2026-11-29",
+            "type": "Rate calculator",
+            "company": "YOUNG & WILD CORP.",
+            "pallets": "5 regular pallets, quoted $28/pallet/month (~$140/month estimate); arrived via a ChatGPT referral link, not paid search/social"
+          },
+          {
+            "date": "2026-11-30",
+            "type": "Contact",
+            "company": "Nasiri",
+            "pallets": "Asked about warehouse storage options; reads more like a job-seeker than a storage customer",
+            "flag": "Possibly job inquiry"
+          }
+        ]
+      },
+      "notes": [
+        "Sessions held steady at 125 (vs 127 last week) but engagement cooled slightly: 43% engaged sessions (vs 47%) though average engagement time stayed at 22s. Key events on /contact/ jumped to 5 (from 1), tracking the surge in real form leads.",
+        "Google Ads spent about CA$283.59 (derived from cost/conversion × conversions since the cost cell was truncated) for 36 clicks and 3 conversions — a big rebound from 0 conversions last week at roughly CA$94.53/conversion. But budget lost impression share worsened to 40.6% (from 35.9%), so the Search campaign is losing even more traffic to its own daily budget cap.",
+        "Meta Ads had no delivery for the sixth straight week; the First Month Free campaign remains Off with no spend since Nov 8.",
+        "Five genuine leads this week (up from 1): Northern Etone Ltd. (goji berry importer, pallet storage), GTA Global Sourcing Inc (machinery parts import, 3PL), WehmiseyTrading (FBA prep pricing request), YOUNG & WILD CORP. (rate-calculator quote for 5 pallets, ~$140/month — came via a ChatGPT referral link, not paid traffic), and an ambiguous inquiry from Nasiri that reads more like a job seeker than a customer. One submission (The Next Level Agency) was an SEO sales pitch, not a real lead.",
+        "One test submission excluded (Sajesh test, Nov 29). Checked Netlify's spam folder across all three forms: the 3 enquiry numbers missing from Gmail (#133–135) matched bot/SEO spam caught there (two 'Test Company' bot submissions and a Webexpert SEO pitch) — no genuine leads were found misclassified as spam.",
+        "Worth a same-day follow-up: GTA Global Sourcing Inc, WehmiseyTrading (FBA prep), Northern Etone Ltd., and YOUNG & WILD CORP. are the four leads most worth a reply."
       ]
     }
   ],
