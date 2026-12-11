@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-11",
   "_about": "Weekly marketing numbers for the admin dashboard (/admin/dashboard). Served only through netlify/functions/marketing-data.js; the /netlify/* path is blocked from public download. Append one object to 'weeks' per week (oldest first). Use null for anything not available so the dashboard shows it as missing rather than zero.",
   "weeks": [
     {
@@ -1047,6 +1047,153 @@
         "Five genuine leads this week (up from 1): Northern Etone Ltd. (goji berry importer, pallet storage), GTA Global Sourcing Inc (machinery parts import, 3PL), WehmiseyTrading (FBA prep pricing request), YOUNG & WILD CORP. (rate-calculator quote for 5 pallets, ~$140/month — came via a ChatGPT referral link, not paid traffic), and an ambiguous inquiry from Nasiri that reads more like a job seeker than a customer. One submission (The Next Level Agency) was an SEO sales pitch, not a real lead.",
         "One test submission excluded (Sajesh test, Nov 29). Checked Netlify's spam folder across all three forms: the 3 enquiry numbers missing from Gmail (#133–135) matched bot/SEO spam caught there (two 'Test Company' bot submissions and a Webexpert SEO pitch) — no genuine leads were found misclassified as spam.",
         "Worth a same-day follow-up: GTA Global Sourcing Inc, WehmiseyTrading (FBA prep), Northern Etone Ltd., and YOUNG & WILD CORP. are the four leads most worth a reply."
+      ]
+    },
+    {
+      "start": "2026-12-04",
+      "end": "2026-12-10",
+      "ga": {
+        "users": null,
+        "newUsers": null,
+        "sessions": 173,
+        "engagedSessions": 67,
+        "engagementRate": 0.3873,
+        "avgEngagementSec": 36,
+        "formStarts": null,
+        "leadEvents": 8,
+        "phoneClicks": null,
+        "channels": {
+          "Direct": 79,
+          "Paid Search": 41,
+          "Organic Search": 37,
+          "Organic Social": 5,
+          "Referral": 5,
+          "AI Assistant": 3,
+          "Cross-network": 2,
+          "Unassigned": 2
+        },
+        "topPages": [
+          {
+            "path": "/",
+            "views": 93,
+            "users": 58,
+            "avgEngagementSec": 33
+          },
+          {
+            "path": "/contact/",
+            "views": 51,
+            "users": 28,
+            "avgEngagementSec": 63
+          },
+          {
+            "path": "/3pl-warehousing/",
+            "views": 44,
+            "users": 39,
+            "avgEngagementSec": 26
+          },
+          {
+            "path": "/about/",
+            "views": 10,
+            "users": 8,
+            "avgEngagementSec": 50
+          },
+          {
+            "path": "/facility/",
+            "views": 8,
+            "users": 6,
+            "avgEngagementSec": 31
+          }
+        ]
+      },
+      "googleAds": {
+        "spend": 251.43,
+        "impressions": 691,
+        "clicks": 35,
+        "conversions": 3,
+        "lostImpressionShareBudget": 0.4026,
+        "campaigns": [
+          {
+            "name": "October 26",
+            "status": "Search, Eligible (Limited by search volume)",
+            "budgetPerDay": 33.89,
+            "spend": 251.43,
+            "impressions": 691,
+            "clicks": 35,
+            "conversions": 3
+          },
+          {
+            "name": "August Campaign",
+            "status": "Paused",
+            "budgetPerDay": 7.32,
+            "spend": 0,
+            "impressions": 0,
+            "clicks": 0,
+            "conversions": 0
+          }
+        ]
+      },
+      "meta": {
+        "spend": 0,
+        "impressions": 0,
+        "reach": 0,
+        "linkClicks": 0,
+        "leads": 0,
+        "campaigns": [],
+        "note": "No delivery again this week. The First Month Free (Mississauga) campaign remains Off, with no spend since Nov 8."
+      },
+      "googleBusinessProfile": null,
+      "forms": {
+        "total": 5,
+        "internal": 0,
+        "testsExcluded": 3,
+        "byType": {
+          "Rate calculator": 1,
+          "First month free": 0,
+          "Qualify": 0,
+          "Contact": 4
+        },
+        "leads": [
+          {
+            "date": "2026-12-04",
+            "type": "Contact",
+            "company": "17550316 Canada Inc. (Usama Khurram)",
+            "pallets": "3PL warehousing/fulfillment inquiry for garments: 1x 40ft container, ~1,400 cartons / 21,000 kg total; submitted twice back-to-back (duplicate collapsed to one entry)"
+          },
+          {
+            "date": "2026-12-04",
+            "type": "Contact",
+            "company": "abdul Kashem",
+            "pallets": "Message just says \"I am looking for a job\" — not a storage inquiry",
+            "flag": "Likely spam"
+          },
+          {
+            "date": "2026-12-06",
+            "type": "Contact",
+            "company": "Gvah Company Inc. (Raïssa Diane Mokoko)",
+            "pallets": "Dehydrated fruit/dried snacks importer seeking storage for about 1 pallet"
+          },
+          {
+            "date": "2026-12-07",
+            "type": "Rate calculator",
+            "company": "Crazy D's Prebiotic Soda (Darren Portelli)",
+            "pallets": "10 regular pallets quoted $28.00/pallet/month ($280/month estimated); rate sheet valid until Dec 21, 2026"
+          },
+          {
+            "date": "2026-12-09",
+            "type": "Contact",
+            "company": "Ever Source Staffing (Kunal Verma)",
+            "pallets": "Staffing-agency solicitation, not a storage inquiry",
+            "flag": "Likely spam"
+          }
+        ]
+      },
+      "notes": [
+        "Sessions jumped ~38% week-over-week (125 to 173) and average engagement time nearly doubled (22s to 36s), driven mostly by a surge in Direct traffic (40 to 79 sessions); engagement rate dipped slightly (43.2% to 38.7%) alongside the extra volume.",
+        "Google Ads (GrandMoor Logistics account) held steady: 3 conversions from 35 clicks at about $83.81/conversion, a better cost-per-conversion than last week's ~$94.53, but the October 26 campaign is still budget-capped at $33.89/day and lost ~40% of impression share to budget.",
+        "Google Ads spend this week ($251.43) is derived from Cost/conv ($83.81) x conversions (3), since the Cost column was truncated in the UI and could not be read directly.",
+        "Meta Ads had zero delivery again — the First Month Free (Mississauga) campaign in the GrandMoor Warehousing & Logistics account remains switched Off with no spend, unchanged from last week.",
+        "Of 9 raw form submissions this week, 3 were internal team tests and 2 were back-to-back duplicates from the same sender (collapsed to 1), leaving 5 counted entries; of those, a job-seeker message and a staffing-agency pitch are not storage leads.",
+        "Two sizable genuine leads worth a same-day follow-up: Usama Khurram (17550316 Canada Inc.) needs 3PL warehousing for a full 40ft container of garments (~21,000 kg), and Darren Portelli (Crazy D's Prebiotic Soda) got a rate-calculator quote for 10 pallets (~$280/month). Raïssa Diane Mokoko (Gvah Company) also asked about 1-pallet dry-food storage. Netlify's Forms > Spam folder could not be checked this week (not signed in), so any genuine enquiries caught as spam aren't reflected here."
       ]
     }
   ],
