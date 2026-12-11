@@ -11,7 +11,8 @@ const fs = require('fs');
 const path = require('path');
 
 const API = 'https://app.trysoro.com';
-const TOKEN = process.env.SORO_EMBED_TOKEN || 'ca878f2d-a1e5-469b-a6be-0701b3fcb1bf';
+const DEFAULT_TOKEN = 'ca878f2d-a1e5-469b-a6be-0701b3fcb1bf';
+const TOKEN = process.env.SORO_EMBED_TOKEN || DEFAULT_TOKEN;
 const OUT_DIR = path.join(__dirname, '..', 'content', 'blog', 'soro');
 const REFRESH = process.argv.includes('--refresh'); // re-download articles already saved
 
@@ -52,6 +53,27 @@ function extractArticles(js) {
   throw new Error('Could not find the end of SORO_ARTICLES');
 }
 
+// Soro has served the list as a script that sets SORO_ARTICLES. Accept a plain
+// JSON answer too (an array, or an object with an articles array), and when
+// neither is there, print the start of what Soro sent so the run log shows why.
+function readArticleList(body) {
+  try {
+    return extractArticles(body);
+  } catch (scriptErr) {
+    try {
+      const data = JSON.parse(body);
+      if (Array.isArray(data)) return data;
+      if (data && Array.isArray(data.articles)) return data.articles;
+    } catch (_) { /* not JSON either */ }
+    const preview = body.slice(0, 400).replace(/\s+/g, ' ').trim();
+    console.error(`Soro's embed answer (${body.length} characters) starts with: ${preview || '(empty)'}`);
+    console.error(TOKEN === DEFAULT_TOKEN
+      ? 'Using the built-in embed token. If Soro issued a new one, save it as the repository secret SORO_EMBED_TOKEN.'
+      : 'Using the embed token from the SORO_EMBED_TOKEN secret.');
+    throw scriptErr;
+  }
+}
+
 function validSlug(slug) {
   return typeof slug === 'string' && /^[a-z0-9][a-z0-9-]{1,120}$/.test(slug);
 }
@@ -59,7 +81,7 @@ function validSlug(slug) {
 (async () => {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const js = await get(`${API}/api/embed/${TOKEN}`);
-  const list = extractArticles(js);
+  const list = readArticleList(js);
   console.log(`Soro lists ${list.length} article(s)`);
 
   let added = 0, kept = 0, failed = 0;
