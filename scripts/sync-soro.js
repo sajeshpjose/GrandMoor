@@ -87,18 +87,9 @@ function validSlug(slug) {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const js = await get(`${API}/api/embed/${TOKEN}`);
   const { articles: list, totalPages } = readArticleList(js);
-  if (totalPages > 1) {
-    console.log(`Soro's embed has ${totalPages} pages; only page 1 is read for now.`);
-    if (process.env.SORO_DEBUG) {
-      const hints = new Set();
-      for (const m of js.matchAll(/[^\n;]{0,120}(?:page|fetch\(|api\/embed)[^\n;]{0,120}/gi)) {
-        const line = m[0].replace(/\s+/g, ' ').trim();
-        if (!line.includes('"articles"')) hints.add(line.slice(0, 240));
-      }
-      console.log('Paging hints from the embed script:');
-      for (const h of [...hints].slice(0, 25)) console.log('  ' + h);
-    }
-  }
+  // Page 1 holds Soro's 30 newest articles. Older ones are already saved, so a
+  // daily run only needs page 1 unless Soro publishes more than 30 in a day.
+  if (totalPages > 1) console.log(`Soro's embed has ${totalPages} pages; reading page 1 (newest).`);
   console.log(`Soro lists ${list.length} article(s) on page 1`);
 
   let added = 0, kept = 0, failed = 0;
