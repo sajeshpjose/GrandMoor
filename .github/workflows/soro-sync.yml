@@ -36,6 +36,7 @@ jobs:
         env:
           # Optional: set this secret if Soro gives the site a new embed token
           SORO_EMBED_TOKEN: ${{ secrets.SORO_EMBED_TOKEN }}
+          SORO_DEBUG: '1'   # temporary: remove before merging
         run: node scripts/sync-soro.js ${{ inputs.refresh && '--refresh' || '' }}
 
       - name: Build blog pages, index and sitemap

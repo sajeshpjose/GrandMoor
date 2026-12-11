@@ -31,12 +31,15 @@ async function get(url, as = 'text', tries = 3) {
   }
 }
 
-// Pull the SORO_ARTICLES array literal out of the embed script by scanning for
-// its matching closing bracket (string-aware), then JSON.parse it.
-function extractArticles(js) {
-  const marker = js.indexOf('SORO_ARTICLES');
-  if (marker === -1) throw new Error('SORO_ARTICLES not found in embed script');
-  const start = js.indexOf('[', marker);
+// Pull the JSON literal (array or object) assigned to a variable in the embed
+// script, by scanning for its matching closing bracket (string-aware), then
+// JSON.parse it. Returns null when the variable is not in the script.
+function extractLiteral(js, name) {
+  const marker = js.indexOf(name);
+  if (marker === -1) return null;
+  const open = js.slice(marker).search(/[\[{]/);
+  if (open === -1) return null;
+  const start = marker + open;
   let depth = 0, inStr = false, esc = false;
   for (let i = start; i < js.length; i++) {
     const c = js[i];
@@ -47,31 +50,33 @@ function extractArticles(js) {
       continue;
     }
     if (c === '"') inStr = true;
-    else if (c === '[') depth++;
-    else if (c === ']' && --depth === 0) return JSON.parse(js.slice(start, i + 1));
+    else if (c === '[' || c === '{') depth++;
+    else if ((c === ']' || c === '}') && --depth === 0) return JSON.parse(js.slice(start, i + 1));
   }
-  throw new Error('Could not find the end of SORO_ARTICLES');
+  throw new Error(`Could not find the end of ${name}`);
 }
 
-// Soro has served the list as a script that sets SORO_ARTICLES. Accept a plain
-// JSON answer too (an array, or an object with an articles array), and when
-// neither is there, print the start of what Soro sent so the run log shows why.
+// Soro used to set SORO_ARTICLES (every article). Since Dec 3, 2026 the embed
+// sets SORO_FIRST_PAGE = {page, totalPages, articles}. Accept either, plus a
+// plain JSON answer. When none is there, print the start of what Soro sent.
 function readArticleList(body) {
-  try {
-    return extractArticles(body);
-  } catch (scriptErr) {
-    try {
-      const data = JSON.parse(body);
-      if (Array.isArray(data)) return data;
-      if (data && Array.isArray(data.articles)) return data.articles;
-    } catch (_) { /* not JSON either */ }
-    const preview = body.slice(0, 400).replace(/\s+/g, ' ').trim();
-    console.error(`Soro's embed answer (${body.length} characters) starts with: ${preview || '(empty)'}`);
-    console.error(TOKEN === DEFAULT_TOKEN
-      ? 'Using the built-in embed token. If Soro issued a new one, save it as the repository secret SORO_EMBED_TOKEN.'
-      : 'Using the embed token from the SORO_EMBED_TOKEN secret.');
-    throw scriptErr;
+  const all = extractLiteral(body, 'SORO_ARTICLES');
+  if (Array.isArray(all)) return { articles: all, totalPages: 1 };
+  const first = extractLiteral(body, 'SORO_FIRST_PAGE');
+  if (first && Array.isArray(first.articles)) {
+    return { articles: first.articles, totalPages: Number(first.totalPages) || 1 };
   }
+  try {
+    const data = JSON.parse(body);
+    if (Array.isArray(data)) return { articles: data, totalPages: 1 };
+    if (data && Array.isArray(data.articles)) return { articles: data.articles, totalPages: Number(data.totalPages) || 1 };
+  } catch (_) { /* not JSON either */ }
+  const preview = body.slice(0, 400).replace(/\s+/g, ' ').trim();
+  console.error(`Soro's embed answer (${body.length} characters) starts with: ${preview || '(empty)'}`);
+  console.error(TOKEN === DEFAULT_TOKEN
+    ? 'Using the built-in embed token. If Soro issued a new one, save it as the repository secret SORO_EMBED_TOKEN.'
+    : 'Using the embed token from the SORO_EMBED_TOKEN secret.');
+  throw new Error('No article list found in the embed script');
 }
 
 function validSlug(slug) {
@@ -81,8 +86,20 @@ function validSlug(slug) {
 (async () => {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const js = await get(`${API}/api/embed/${TOKEN}`);
-  const list = readArticleList(js);
-  console.log(`Soro lists ${list.length} article(s)`);
+  const { articles: list, totalPages } = readArticleList(js);
+  if (totalPages > 1) {
+    console.log(`Soro's embed has ${totalPages} pages; only page 1 is read for now.`);
+    if (process.env.SORO_DEBUG) {
+      const hints = new Set();
+      for (const m of js.matchAll(/[^\n;]{0,120}(?:page|fetch\(|api\/embed)[^\n;]{0,120}/gi)) {
+        const line = m[0].replace(/\s+/g, ' ').trim();
+        if (!line.includes('"articles"')) hints.add(line.slice(0, 240));
+      }
+      console.log('Paging hints from the embed script:');
+      for (const h of [...hints].slice(0, 25)) console.log('  ' + h);
+    }
+  }
+  console.log(`Soro lists ${list.length} article(s) on page 1`);
 
   let added = 0, kept = 0, failed = 0;
   for (const item of list) {
